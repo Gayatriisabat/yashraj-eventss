@@ -1,7 +1,6 @@
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react"
 import Link from "next/link"
 import { PageMeta } from "../components/common/PageMeta"
-import { ResponsiveImage } from "../components/common/ResponsiveImage"
 import { Reveal } from "../components/common/Reveal"
 import { SectionHeading } from "../components/common/SectionHeading"
 import { SERVICES } from "../data/services"
@@ -20,26 +19,24 @@ export function ServicesPage() {
       </section>
 
       <section className="services-list-section">
-        <div className="container services-list">
-          {SERVICES.map((service, index) => (
-            <Reveal key={service.slug}>
-              <article className={`service-detail${index % 2 ? " service-detail--reverse" : ""}`} id={service.slug}>
-                <div className="service-detail__image">
-                  <ResponsiveImage src={service.image} alt={service.imageAlt} />
-                  <span>{String(index + 1).padStart(2, "0")} / {String(SERVICES.length).padStart(2, "0")}</span>
-                </div>
-                <div className="service-detail__copy">
+        <div className="container services-detail-grid">
+          {SERVICES.map((service) => {
+            const ServiceIcon = service.icon
+            return (
+              <Reveal key={service.slug}>
+                <article className="service-detail-card" id={service.slug}>
+                  <span className="service-detail-card__icon"><ServiceIcon size={23} strokeWidth={1.6} aria-hidden="true" /></span>
                   <p className="eyebrow">{service.shortTitle}</p>
                   <h2>{service.title}<em>.</em></h2>
-                  <p className="service-detail__lead">{service.description}</p>
+                  <p className="service-detail-card__lead">{service.description}</p>
                   <ul>
                     {service.offerings.map((offering) => <li key={offering}><Check size={15} aria-hidden="true" />{offering}</li>)}
                   </ul>
                   <Link className="text-link" href={`/enquire/service/${service.slug}`}>Enquire about {service.shortTitle.toLowerCase()} <ArrowUpRight size={16} aria-hidden="true" /></Link>
-                </div>
-              </article>
-            </Reveal>
-          ))}
+                </article>
+              </Reveal>
+            )
+          })}
         </div>
       </section>
 

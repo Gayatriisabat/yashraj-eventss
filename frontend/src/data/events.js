@@ -1,5 +1,10 @@
 import { ENQUIRY_INSPIRATION as photos } from "./enquiry-inspiration"
 
+const corporateEventPhotos = [
+  { src: "/images/Corporate%20events/IMG-20261204-WA0037.jpg", alt: "Corporate event stage set up with guest seating" },
+  { src: "/images/Corporate%20events/IMG-20261204-WA0006.jpg", alt: "Audience gathered for a corporate presentation" },
+]
+
 export const EVENTS = [
   {
     slug: "forest-themed-wedding", number: "01", title: "Floral Mandap", category: "Weddings", filter: "weddings",
@@ -14,10 +19,10 @@ export const EVENTS = [
     cover: photos[10], images: [photos[10], photos[7]], featured: true,
   },
   {
-    slug: "extravagant-reception", number: "03", title: "Floral Reception", category: "Receptions", filter: "receptions",
-    palette: "Blush · ivory · gold",
-    description: "Reception inspiration with flower-filled arches, warm lighting and elegant seating.",
-    cover: photos[5], images: [photos[5], photos[0], photos[16]], featured: true,
+    slug: "corporate-events", number: "03", title: "Corporate Events", category: "Corporate Events", filter: "corporate-events",
+    palette: "Professional · polished · welcoming",
+    description: "Corporate gatherings planned with thoughtful staging, clear event flow and a welcoming guest experience.",
+    cover: corporateEventPhotos[0], images: corporateEventPhotos, featured: true,
   },
   {
     slug: "royal-red-and-gold", number: "04", title: "Royal Red & Gold", category: "Weddings", filter: "weddings",

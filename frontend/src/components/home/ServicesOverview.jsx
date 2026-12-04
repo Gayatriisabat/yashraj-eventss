@@ -3,7 +3,6 @@ import Link from "next/link"
 import { SERVICES } from "../../data/services"
 import { Reveal } from "../common/Reveal"
 import { SectionHeading } from "../common/SectionHeading"
-import { ResponsiveImage } from "../common/ResponsiveImage"
 
 export function ServicesOverview() {
   return (
@@ -13,23 +12,25 @@ export function ServicesOverview() {
           <SectionHeading eyebrow="What we do" title="Celebrations, thoughtfully curated." description="From the first sketch to the final toast, we bring every moving part together with care." />
           <Link className="text-link section-head-row__link" href="/services">Discover our services <ArrowUpRight size={16} aria-hidden="true" /></Link>
         </div>
-        <div className="service-grid">
-          {SERVICES.map((service, index) => (
-            <Reveal key={service.slug} delay={index * 0.04}>
-              <Link className="service-card" href={`/services#${service.slug}`}>
-                <div className="service-card__image">
-                  <ResponsiveImage src={service.image} alt={service.imageAlt} />
-                  <span className="service-card__number">0{index + 1}</span>
-                </div>
-                <div className="service-card__body">
-                  <h3>{service.title}</h3>
-                  <p>{service.description}</p>
-                  <span className="text-link">Explore more <ArrowUpRight size={15} aria-hidden="true" /></span>
-                </div>
-              </Link>
-            </Reveal>
-          ))}
-        </div>
+        <Reveal>
+          <ul className="service-overview-list">
+            {SERVICES.map((service) => {
+              const ServiceIcon = service.icon
+              return (
+                <li key={service.slug} className="service-overview-list__item">
+                  <Link className="service-overview-list__link" href={`/services#${service.slug}`}>
+                    <ServiceIcon className="service-overview-list__icon" size={22} strokeWidth={1.6} aria-hidden="true" />
+                    <span className="service-overview-list__copy">
+                      <span className="service-overview-list__title">{service.title}</span>
+                      <span className="service-overview-list__description">{service.description}</span>
+                    </span>
+                    <ArrowUpRight className="service-overview-list__arrow" size={17} aria-hidden="true" />
+                  </Link>
+                </li>
+              )
+            })}
+          </ul>
+        </Reveal>
       </div>
     </section>
   )

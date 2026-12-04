@@ -7,7 +7,7 @@ export const SITE = {
   email: "yashrajeventss@gmail.com",
   address: "Yashraj Events, Sinhgad College Rd, Jadhav Nagar, Vadgaon Budruk, Pune, Maharashtra",
   wedMeGoodUrl: "https://www.wedmegood.com/profile/Yashraj-Events-26189329",
-  whatsappNumber: "REPLACE_WITH_CONFIRMED_WHATSAPP_NUMBER",
+  whatsappNumber: "+919112132132",
   locations: ["Pune", "Lonavala", "Mumbai", "Mahabaleshwar", "Dapoli", "Ratnagiri", "Kolhapur", "Other"],
   mapUrl: "https://share.google/V3qKtWBRdXjnW2rSc",
   facebookUrl: "",

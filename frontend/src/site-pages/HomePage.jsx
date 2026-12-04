@@ -43,8 +43,8 @@ export function HomePage() {
       <section className="stats-strip" aria-label="Yashraj Events at a glance">
         <div className="container stats-strip__inner">
           <div><strong>Pune</strong><small>Our home base</small></div>
-          <div><strong>7</strong><small>Cities and destinations</small></div>
-          <div><strong>9</strong><small>Wedding services</small></div>
+          <div><strong>15+</strong><small>Years of experience</small></div>
+          <div><strong>100+</strong><small>Events planned</small></div>
           <p>Personalised weddings, thoughtfully brought to life.</p>
         </div>
       </section>

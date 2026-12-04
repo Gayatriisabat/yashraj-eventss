@@ -9,7 +9,7 @@ const filters = [
   { label: "Weddings", value: "weddings" },
   { label: "Celebrations", value: "celebrations" },
   { label: "Styling", value: "styling" },
-  { label: "Receptions", value: "receptions" },
+  { label: "Corporate Events", value: "corporate-events" },
 ]
 
 export function PortfolioPage() {
@@ -18,7 +18,7 @@ export function PortfolioPage() {
 
   return (
     <>
-      <PageMeta title="Our Events & Portfolio" description="Explore wedding, reception and celebration styling by Yashraj Events." />
+      <PageMeta title="Our Events & Portfolio" description="Explore weddings, corporate events and celebrations by Yashraj Events." />
       <section className="portfolio-intro">
         <div className="container portfolio-intro__grid">
           <div>

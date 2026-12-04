@@ -78,9 +78,10 @@ export function AboutPage() {
         <div className="container experience-band__inner">
           <Reveal><p className="eyebrow">Where we celebrate</p><h2>From Pune<br /><em>to wherever love takes you.</em></h2></Reveal>
           <Reveal className="experience-band__facts" delay={0.08}>
+            <div><strong>15+</strong><span>Years of experience</span></div>
+            <div><strong>100+</strong><span>Events planned</span></div>
             <div><strong>Pune</strong><span>Our home base</span></div>
-            <div><strong>7</strong><span>Cities and destinations</span></div>
-            <div><strong>More</strong><span>Destinations welcome</span></div>
+            <div><strong>7+</strong><span>Cities and destinations</span></div>
           </Reveal>
         </div>
       </section>

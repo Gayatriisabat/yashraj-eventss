@@ -15,7 +15,7 @@ export function EventEnquiryPage({ kind, slug }) {
     return <section className="not-found container"><p className="eyebrow">Enquiry not found</p><h1>Let&apos;s find your celebration.</h1><Link className="button button--dark" href="/our-events">Browse our events <ArrowLeft size={16} aria-hidden="true" /></Link></section>
   }
 
-  const defaultEventType = isEvent && item.filter === "receptions" ? "Reception" : isEvent && item.filter === "celebrations" ? "Other" : "Wedding"
+  const defaultEventType = isEvent && item.filter === "corporate-events" ? "Corporate Events" : isEvent && item.filter === "celebrations" ? "Other" : "Wedding"
 
   return (
     <>

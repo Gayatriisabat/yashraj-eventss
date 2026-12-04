@@ -5,25 +5,53 @@ function getConfiguredNumber() {
   return number.length >= 10 && !SITE.whatsappNumber.includes("REPLACE_WITH") ? number : null
 }
 
-export function buildWhatsAppUrl(values) {
+function formatFieldList(fields) {
+  return fields
+    .filter(([, value]) => typeof value === "string" && value.trim())
+    .map(([label, value]) => `- ${label}: ${value.trim()}`)
+    .join("\n")
+}
+
+function formatDate(value) {
+  const [year, month, day] = value.split("-").map(Number)
+  if (!year || !month || !day) return value
+
+  return new Date(year, month - 1, day).toLocaleDateString("en-IN", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  })
+}
+
+export function buildWhatsAppUrl(values, dates = [], enquiryFor = "Following Event") {
   const number = getConfiguredNumber()
   if (!number) return null
 
-  const details = [
+  const eventDetails = [
+    ["Enquiry", enquiryFor !== "Following Event" ? enquiryFor : ""],
+    ["Event type", values.eventType],
+    ["Preferred dates", dates.length ? dates.map(formatDate).join(", ") : values.eventDate],
+    ["Preferred location", values.location],
+    ["Number of guests", values.guests],
+    ["Estimated budget", values.budget],
+  ]
+
+  const contactDetails = [
     ["Name", values.name],
     ["Phone", values.phone],
     ["Email", values.email],
-    ["Event type", values.eventType],
-    ["Preferred location", values.location],
-    ["Event date", values.eventDate],
-    ["Guests", values.guests],
-    ["Estimated budget", values.budget],
-    ["Additional details", values.details],
   ]
-    .filter(([, value]) => value?.trim())
-    .map(([label, value]) => `${label}: ${value.trim()}`)
 
-  const message = `Hello ${SITE.brand}, I would love to plan a celebration.\n\n${details.join("\n")}`
+  const sections = [
+    `*New Event Enquiry - ${SITE.brand}*`,
+    `Hello ${SITE.brand},\n\nI would like to enquire about planning an event.`,
+    `*Event Details*\n${formatFieldList(eventDetails)}`,
+    `*Contact Details*\n${formatFieldList(contactDetails)}`,
+    values.details.trim() ? `*Additional Notes*\n${values.details.trim()}` : "",
+    "Thank you!",
+  ].filter(Boolean)
+
+  const message = sections.join("\n\n")
   return `https://wa.me/${number}?text=${encodeURIComponent(message)}`
 }
 
