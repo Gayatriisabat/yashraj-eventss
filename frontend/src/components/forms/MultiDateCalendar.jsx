@@ -7,7 +7,9 @@ const formatSelectedDate = (value) => new Date(`${value}T12:00:00`).toLocaleDate
 
 export function MultiDateCalendar({ selected, onChange }) {
   const uid = useId()
-  const dialogRef = useRef(null)
+  const triggerRef = useRef(null)
+  const popupRef = useRef(null)
+  const wasOpenRef = useRef(false)
   const [isOpen, setIsOpen] = useState(false)
   const [month, setMonth] = useState(() => {
     const today = new Date()
@@ -22,10 +24,29 @@ export function MultiDateCalendar({ selected, onChange }) {
   const helpId = `${uid}-date-help`
 
   useEffect(() => {
-    const dialog = dialogRef.current
-    if (!dialog) return
-    if (isOpen && !dialog.open) dialog.showModal()
-    if (!isOpen && dialog.open) dialog.close()
+    if (isOpen) {
+      wasOpenRef.current = true
+      popupRef.current?.focus()
+    } else if (wasOpenRef.current) {
+      wasOpenRef.current = false
+      triggerRef.current?.focus()
+    }
+  }, [isOpen])
+
+  useEffect(() => {
+    if (!isOpen) return
+    const closeOnEscape = (event) => {
+      if (event.type === "keydown" && event.key !== "Escape") return
+      event.preventDefault()
+      event.stopPropagation()
+      setIsOpen(false)
+    }
+    window.addEventListener("keydown", closeOnEscape, true)
+    window.addEventListener("cancel", closeOnEscape, true)
+    return () => {
+      window.removeEventListener("keydown", closeOnEscape, true)
+      window.removeEventListener("cancel", closeOnEscape, true)
+    }
   }, [isOpen])
 
   const toggleDate = (date) => {
@@ -33,15 +54,16 @@ export function MultiDateCalendar({ selected, onChange }) {
     onChange(selected.includes(key) ? selected.filter((item) => item !== key) : [...selected, key].sort())
   }
 
-  const handleBackdropClick = (event) => {
-    event.stopPropagation()
-    if (event.target === dialogRef.current) setIsOpen(false)
+  const closePopup = (event) => {
+    event?.stopPropagation()
+    setIsOpen(false)
   }
 
   return (
     <div className="form-field form-field--wide date-picker">
       <label htmlFor={triggerId}>Preferred dates <b>*</b></label>
       <button
+        ref={triggerRef}
         id={triggerId}
         type="button"
         className="date-picker__trigger"
@@ -57,47 +79,57 @@ export function MultiDateCalendar({ selected, onChange }) {
         </span>
       </button>
 
-      <dialog
-        ref={dialogRef}
-        className="date-picker__dialog"
-        aria-labelledby={titleId}
-        aria-describedby={helpId}
-        onClose={() => setIsOpen(false)}
-        onClick={handleBackdropClick}
-      >
-        <div className="date-picker__panel" onClick={(event) => event.stopPropagation()}>
-          <div className="date-picker__dialog-head">
-            <div>
-              <h3 id={titleId}>Preferred dates</h3>
-              <p id={helpId}>Choose all the dates you have in mind. Select a date again to remove it.</p>
+      {isOpen && (
+        <div
+          className="date-picker__backdrop"
+          onClick={(event) => {
+            event.stopPropagation()
+            if (event.target === event.currentTarget) setIsOpen(false)
+          }}
+        >
+          <div
+            ref={popupRef}
+            className="date-picker__popup"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={titleId}
+            aria-describedby={helpId}
+            tabIndex={-1}
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="date-picker__dialog-head">
+              <div>
+                <h3 id={titleId}>Preferred dates</h3>
+                <p id={helpId}>Select one or more dates.</p>
+              </div>
+              <button type="button" className="date-picker__close" aria-label="Close calendar" onClick={closePopup}>
+                <X size={15} aria-hidden="true" />
+              </button>
             </div>
-            <button type="button" className="date-picker__close" aria-label="Close calendar" onClick={() => setIsOpen(false)}>
-              <X size={17} aria-hidden="true" />
-            </button>
-          </div>
-          <div className="date-picker__calendar">
-            <div className="date-picker__heading">
-              <button type="button" aria-label="Previous month" onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() - 1, 1))}><ChevronLeft size={18} aria-hidden="true" /></button>
-              <strong aria-live="polite">{monthLabel}</strong>
-              <button type="button" aria-label="Next month" onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() + 1, 1))}><ChevronRight size={18} aria-hidden="true" /></button>
+            <div className="date-picker__calendar">
+              <div className="date-picker__heading">
+                <button type="button" aria-label="Previous month" onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() - 1, 1))}><ChevronLeft size={16} aria-hidden="true" /></button>
+                <strong aria-live="polite">{monthLabel}</strong>
+                <button type="button" aria-label="Next month" onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() + 1, 1))}><ChevronRight size={16} aria-hidden="true" /></button>
+              </div>
+              <div className="date-picker__grid">
+                {weekdays.map((day) => <span className="date-picker__weekday" key={day}>{day}</span>)}
+                {Array.from({ length: firstDay }, (_, index) => <span key={`blank-${index}`} />)}
+                {Array.from({ length: daysInMonth }, (_, index) => {
+                  const date = new Date(month.getFullYear(), month.getMonth(), index + 1)
+                  const key = dateKey(date)
+                  return <button type="button" key={key} aria-label={date.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric" })} aria-pressed={selected.includes(key)} onClick={() => toggleDate(date)}>{index + 1}</button>
+                })}
+              </div>
             </div>
-            <div className="date-picker__grid">
-              {weekdays.map((day) => <span className="date-picker__weekday" key={day}>{day}</span>)}
-              {Array.from({ length: firstDay }, (_, index) => <span key={`blank-${index}`} />)}
-              {Array.from({ length: daysInMonth }, (_, index) => {
-                const date = new Date(month.getFullYear(), month.getMonth(), index + 1)
-                const key = dateKey(date)
-                return <button type="button" key={key} aria-label={date.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric" })} aria-pressed={selected.includes(key)} onClick={() => toggleDate(date)}>{index + 1}</button>
-              })}
+            <p className="date-picker__selected" aria-live="polite">{selected.length ? `Selected: ${formattedDates}` : "No dates selected yet."}</p>
+            <div className="date-picker__footer">
+              {selected.length > 0 && <button type="button" className="date-picker__clear" onClick={() => onChange([])}>Clear</button>}
+              <button type="button" className="button button--dark date-picker__done" onClick={closePopup}>Done</button>
             </div>
-          </div>
-          <p className="date-picker__selected" aria-live="polite">{selected.length ? `Selected: ${formattedDates}` : "No dates selected yet."}</p>
-          <div className="date-picker__footer">
-            {selected.length > 0 && <button type="button" className="date-picker__clear" onClick={() => onChange([])}>Clear dates</button>}
-            <button type="button" className="button button--dark date-picker__done" onClick={() => setIsOpen(false)}>Done</button>
           </div>
         </div>
-      </dialog>
+      )}
     </div>
   )
 }
