@@ -80,7 +80,7 @@ export function EnquiryForm({ enquiryFor = "Following Event", defaultEventType =
     <form className="enquiry-form" id={formId} onSubmit={handleSubmit} noValidate>
       <div className="form-intro">
         <p className="eyebrow">Start a conversation</p>
-        <h2 id={headingId}>Tell us what<br /><em>you imagine.</em></h2>
+        <h2 id={headingId}>Tell us what <em>you imagine.</em></h2>
         <p>Share a few details and we will take it from there.</p>
       </div>
       <div className="form-grid">
