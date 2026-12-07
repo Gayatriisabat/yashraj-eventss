@@ -23,7 +23,7 @@ export function PortfolioPage() {
         <div className="container portfolio-intro__grid">
           <div>
             <p className="eyebrow">A portfolio of feeling</p>
-            <h1>Events with<br /><em>their own point of view.</em></h1>
+            <h1>Events with <em>their own point of view.</em></h1>
           </div>
           <p>From flower-filled ceremonies to joyful, colour-filled gatherings, every collection begins with a different idea—and a shared attention to detail.</p>
         </div>

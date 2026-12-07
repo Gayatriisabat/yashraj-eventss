@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, Check } from "lucide-react"
+import { ArrowRight, ArrowUpRight } from "lucide-react"
 import Link from "next/link"
 import { FeaturedEvents } from "../components/home/FeaturedEvents"
 import { HeroSection } from "../components/home/HeroSection"
@@ -10,13 +10,6 @@ import { ResponsiveImage } from "../components/common/ResponsiveImage"
 import { Reveal } from "../components/common/Reveal"
 import { SectionHeading } from "../components/common/SectionHeading"
 import { EVENTS } from "../data/events"
-
-const principles = [
-  "A concept shaped around your story",
-  "Creative décor and considered styling",
-  "Calm, end-to-end event coordination",
-  "Based in Pune, ready to travel across destinations",
-]
 
 export function HomePage() {
   return (
@@ -51,24 +44,6 @@ export function HomePage() {
 
       <ServicesOverview />
       <FeaturedEvents />
-
-      <section className="section why-section">
-        <div className="container why-grid">
-          <Reveal className="why-heading">
-            <p className="eyebrow">The details make the difference</p>
-            <h2>Every detail<br /><em>matters.</em></h2>
-            <p>Good planning is felt in the ease of the day. We bring structure to the moving parts, and care to the moments in between.</p>
-            <Link className="text-link" href="/services">How we can help <ArrowUpRight size={16} aria-hidden="true" /></Link>
-          </Reveal>
-          <Reveal className="why-list" delay={0.1}>
-            <span className="why-list__number">01 — 04</span>
-            {principles.map((principle) => (
-              <div className="why-list__item" key={principle}><Check size={16} aria-hidden="true" /><span>{principle}</span></div>
-            ))}
-            <p className="why-list__note">From the first idea to the final farewell.</p>
-          </Reveal>
-        </div>
-      </section>
 
       <section className="section testimonials-section">
         <div className="container testimonials-grid">

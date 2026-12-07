@@ -23,7 +23,7 @@ export function EventEnquiryPage({ kind, slug }) {
       <section className="enquiry-page">
         <div className="container enquiry-page__layout">
           <div className="enquiry-page__intro">
-            <Link className="enquiry-page__back" href={isEvent ? `/events/${slug}` : `/services#${slug}`}><ArrowLeft size={15} aria-hidden="true" /> Back to {isEvent ? "the event" : "services"}</Link>
+            {isEvent && <Link className="enquiry-page__back" href={`/events/${slug}`}><ArrowLeft size={15} aria-hidden="true" /> Back to the event</Link>}
             <p className="eyebrow">Let&apos;s make it memorable</p>
             <h1>Let&apos;s talk about <em>{item.title}.</em></h1>
             <p>Every celebration begins with a conversation. Share your plans and the dates you have in mind, and we&apos;ll take it from there.</p>

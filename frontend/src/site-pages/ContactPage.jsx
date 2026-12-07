@@ -9,16 +9,11 @@ export function ContactPage() {
   return (
     <>
       <PageMeta title="Contact & Wedding Enquiries" description="Contact Yashraj Events in Vadgaon Budruk, Pune to plan your celebration." />
-      <section className="contact-intro">
-        <div className="container contact-intro__grid">
-          <div><p className="eyebrow">Let&apos;s begin</p><h1>Every good plan<br />starts with <em>hello.</em></h1><p>Tell us what you have in mind. We&apos;ll make the next step feel simple.</p></div>
-        </div>
-      </section>
       <section className="contact-section">
         <div className="container contact-layout">
           <Reveal className="contact-sidebar">
             <p className="eyebrow">We&apos;re here to listen</p>
-            <h2>Let&apos;s make<br /><em>something memorable.</em></h2>
+            <h1>Let&apos;s make<br /><em>something memorable.</em></h1>
             <p className="contact-sidebar__lead">Share the early details. We&apos;ll follow up to understand what matters most to you.</p>
             <div className="contact-details">
               <a href={`tel:${SITE.phoneLink}`}><span className="contact-details__icon"><Phone size={17} aria-hidden="true" /></span><span><small>Call us</small><strong>{SITE.phoneDisplay}</strong></span><ArrowUpRight size={14} aria-hidden="true" /></a>
