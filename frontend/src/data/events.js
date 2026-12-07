@@ -54,6 +54,12 @@ export const EVENTS = [
     description: "A collection of floral backdrops and welcoming entrances, each with its own atmosphere and details.",
     cover: photos[2], images: [photos[2], photos[12], photos[16]], featured: false,
   },
+  {
+    slug: "corporate-gatherings", number: "09", title: "Corporate Gatherings", category: "Corporate Events", filter: "corporate-events",
+    palette: "Structured · engaging · polished",
+    description: "Conferences, town halls and brand presentations arranged for seamless flow and audience comfort.",
+    cover: corporateEventPhotos[1], images: [corporateEventPhotos[1], corporateEventPhotos[0]], featured: false,
+  },
 ]
 
 export const FEATURED_EVENTS = EVENTS.filter((event) => event.featured)
