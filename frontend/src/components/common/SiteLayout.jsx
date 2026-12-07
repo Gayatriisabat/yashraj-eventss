@@ -1,4 +1,4 @@
-import { useEffect } from "react"
+import { useEffect, useState } from "react"
 import { usePathname } from "next/navigation"
 import { SiteFooter } from "./SiteFooter"
 import { SiteHeader } from "./SiteHeader"
@@ -15,13 +15,15 @@ function ScrollToTop() {
 }
 
 export function SiteLayout({ children }) {
+  const [enquiryOpen, setEnquiryOpen] = useState(false)
+
   return (
     <>
       <ScrollToTop />
-      <SiteHeader />
+      <SiteHeader onOpenEnquiry={() => setEnquiryOpen(true)} />
       <main id="main-content">{children}</main>
       <SiteFooter />
-      <WhatsAppFloat />
+      <WhatsAppFloat isOpen={enquiryOpen} onOpenChange={setEnquiryOpen} />
     </>
   )
 }

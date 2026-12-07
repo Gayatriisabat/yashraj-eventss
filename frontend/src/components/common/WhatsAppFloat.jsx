@@ -2,9 +2,15 @@ import { useEffect, useRef, useState } from "react"
 import { MessageCircle, X } from "lucide-react"
 import { EnquiryForm } from "../forms/EnquiryForm"
 
-export function WhatsAppFloat() {
+export function WhatsAppFloat({ isOpen: controlledOpen, onOpenChange } = {}) {
   const dialogRef = useRef(null)
-  const [isOpen, setIsOpen] = useState(false)
+  const [internalOpen, setInternalOpen] = useState(false)
+  const isControlled = controlledOpen !== undefined
+  const isOpen = isControlled ? controlledOpen : internalOpen
+  const setIsOpen = (next) => {
+    if (!isControlled) setInternalOpen(next)
+    onOpenChange?.(next)
+  }
 
   useEffect(() => {
     const dialog = dialogRef.current

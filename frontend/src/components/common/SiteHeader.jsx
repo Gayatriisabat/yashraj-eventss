@@ -13,7 +13,7 @@ const navigation = [
   { label: "Contact", to: "/contact" },
 ]
 
-export function SiteHeader() {
+export function SiteHeader({ onOpenEnquiry }) {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const pathname = usePathname()
@@ -44,10 +44,10 @@ export function SiteHeader() {
             )
           })}
         </nav>
-        <Link className="header-cta" href="/contact">
+        <button className="header-cta" type="button" onClick={onOpenEnquiry} aria-haspopup="dialog">
           <span>Plan your event</span>
           <ArrowUpRight size={15} aria-hidden="true" />
-        </Link>
+        </button>
         <button className="menu-toggle" type="button" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen((open) => !open)}>
           {menuOpen ? <X size={23} /> : <Menu size={23} />}
         </button>
@@ -74,7 +74,17 @@ export function SiteHeader() {
                 </motion.div>
               )
             })}
-            <Link className="button button--dark mobile-nav__cta" href="/contact">Plan your event</Link>
+            <button
+              className="button button--dark mobile-nav__cta"
+              type="button"
+              onClick={() => {
+                setMenuOpen(false)
+                onOpenEnquiry?.()
+              }}
+              aria-haspopup="dialog"
+            >
+              Plan your event
+            </button>
           </motion.nav>
         )}
       </AnimatePresence>
