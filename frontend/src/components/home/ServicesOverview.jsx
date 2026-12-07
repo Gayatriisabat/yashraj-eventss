@@ -18,7 +18,7 @@ export function ServicesOverview() {
               const ServiceIcon = service.icon
               return (
                 <li key={service.slug} className="service-overview-list__item">
-                  <Link className="service-overview-list__link" href={`/services#${service.slug}`}>
+                  <Link className="service-overview-list__link" href={`/enquire/service/${service.slug}`}>
                     <ServiceIcon className="service-overview-list__icon" size={22} strokeWidth={1.6} aria-hidden="true" />
                     <span className="service-overview-list__copy">
                       <span className="service-overview-list__title">{service.title}</span>
