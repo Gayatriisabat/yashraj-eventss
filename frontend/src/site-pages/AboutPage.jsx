@@ -17,7 +17,7 @@ export function AboutPage() {
     <>
       <PageMeta title="About Yashraj Events" description="Meet Yashraj Events, a Pune-based team creating personalised, stress-free weddings across Maharashtra." />
       <section className="page-hero page-hero--image" aria-labelledby="about-title">
-        <ResponsiveImage className="page-hero__image" src={EVENTS[0].cover.src} alt={EVENTS[0].cover.alt} style={{ objectPosition: EVENTS[0].cover.position }} preload />
+        <ResponsiveImage className="page-hero__image" src="/images/about-hero.png" alt="Yashraj Events celebration design" preload />
         <div className="page-hero__veil" />
         <div className="container page-hero__content">
           <p className="eyebrow">The people behind the planning</p>
