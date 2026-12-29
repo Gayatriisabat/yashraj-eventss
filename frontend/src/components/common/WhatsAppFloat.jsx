@@ -1,3 +1,5 @@
+"use client"
+
 import { useEffect, useRef, useState } from "react"
 import { MessageCircle, X } from "lucide-react"
 import { EnquiryForm } from "../forms/EnquiryForm"

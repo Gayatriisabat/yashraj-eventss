@@ -1,3 +1,5 @@
+"use client"
+
 import { motion, useReducedMotion } from "framer-motion"
 
 export function Reveal({ children, className = "", delay = 0, y = 22 }) {

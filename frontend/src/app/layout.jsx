@@ -1,7 +1,11 @@
-import "../src/styles.css"
+import "./globals.css"
+import { SiteLayout } from "@/components/common/SiteLayout"
 
 export const metadata = {
-  title: "Yashraj Events — Every Celebration, Perfectly Crafted",
+  title: {
+    default: "Yashraj Events — Every Celebration, Perfectly Crafted",
+    template: "%s | Yashraj Events",
+  },
   description:
     "Personalised, stress-free weddings and destination celebrations by Yashraj Events, based in Pune.",
   icons: {
@@ -29,7 +33,9 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <SiteLayout>{children}</SiteLayout>
+      </body>
     </html>
   )
 }
